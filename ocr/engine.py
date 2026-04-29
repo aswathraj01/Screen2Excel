@@ -1,143 +1,86 @@
 """
 Screen2Excel - OCR Engine
-Wrapper around PaddleOCR's PPStructure for table extraction from screenshots.
-Provides lazy initialization, error handling, and fallback text extraction.
+Wrapper around EasyOCR for text extraction from screenshots.
+Provides lazy initialization, error handling, and structured output.
 """
 
 import os
 import logging
-from typing import Optional
+from typing import Optional, List
 
 logger = logging.getLogger(__name__)
 
 
 class OCREngine:
     """
-    OCR Engine using PaddleOCR PPStructure for table-aware extraction.
-    Falls back to standard OCR text extraction if table detection fails.
+    OCR Engine using EasyOCR for text extraction from screenshots.
+    EasyOCR provides reliable cross-platform CPU/GPU support.
     """
 
     def __init__(self):
-        self._table_engine = None
-        self._ocr_engine = None
+        self._reader = None
         self._initialized = False
 
-    def _init_table_engine(self):
-        """Lazy-initialize PPStructure engine (downloads models on first use)."""
-        if self._table_engine is not None:
+    def _init_reader(self):
+        """Lazy-initialize EasyOCR reader (downloads models on first use)."""
+        if self._reader is not None:
             return
 
         try:
-            from paddleocr import PPStructure
-            self._table_engine = PPStructure(
-                show_log=False,
-                recovery=True,
-                lang='en',
-                layout=True,
-                table=True,
-                ocr=True,
+            import easyocr
+            self._reader = easyocr.Reader(
+                ['en'],
+                gpu=self._has_gpu(),
+                verbose=False,
             )
             self._initialized = True
-            logger.info("PPStructure engine initialized successfully.")
+            logger.info("EasyOCR reader initialized successfully.")
         except ImportError:
-            logger.error("PaddleOCR is not installed. Run: pip install paddleocr paddlepaddle")
+            logger.error("EasyOCR is not installed. Run: pip install easyocr")
             raise RuntimeError(
-                "PaddleOCR is not installed.\n"
-                "Please run: pip install paddleocr paddlepaddle"
+                "EasyOCR is not installed.\n"
+                "Please run: pip install easyocr"
             )
         except Exception as e:
-            logger.error(f"Failed to initialize PPStructure: {e}")
+            logger.error(f"Failed to initialize EasyOCR: {e}")
             raise RuntimeError(f"Failed to initialize OCR engine: {e}")
 
-    def _init_ocr_engine(self):
-        """Initialize standard PaddleOCR for fallback text extraction."""
-        if self._ocr_engine is not None:
-            return
-
+    def _has_gpu(self) -> bool:
+        """Check if CUDA GPU is available for acceleration."""
         try:
-            from paddleocr import PaddleOCR
-            self._ocr_engine = PaddleOCR(
-                use_angle_cls=True,
-                lang='en',
-                show_log=False,
-            )
-            logger.info("PaddleOCR fallback engine initialized.")
-        except Exception as e:
-            logger.warning(f"Failed to initialize fallback OCR: {e}")
+            import torch
+            return torch.cuda.is_available()
+        except ImportError:
+            return False
 
-    def extract_tables(self, image_path: str) -> list:
+    def extract_text(self, image_path: str) -> List[dict]:
         """
-        Extract table structures from an image using PPStructure.
+        Extract text blocks from an image using EasyOCR.
         
         Args:
             image_path: Path to the image file.
             
         Returns:
-            List of dictionaries with keys:
-                - 'type': 'table' or 'text'
-                - 'bbox': [x1, y1, x2, y2]
-                - 'res': HTML string (for tables) or text blocks (for text)
+            List of dicts with keys: 'text', 'confidence', 'bbox'.
+            bbox is [[x1,y1],[x2,y2],[x3,y3],[x4,y4]] (four corners).
         """
         if not os.path.exists(image_path):
             raise FileNotFoundError(f"Image not found: {image_path}")
 
-        self._init_table_engine()
+        self._init_reader()
 
         try:
-            import cv2
-            img = cv2.imread(image_path)
-            if img is None:
-                raise ValueError(f"Cannot read image: {image_path}")
-
-            result = self._table_engine(img)
-
-            tables = []
-            for item in result:
-                item_copy = dict(item)
-                item_copy.pop('img', None)  # Remove raw image data
-                tables.append(item_copy)
-
-            logger.info(f"Extracted {len(tables)} regions from {image_path}")
-            return tables
-
-        except Exception as e:
-            logger.error(f"Table extraction failed for {image_path}: {e}")
-            raise
-
-    def extract_text(self, image_path: str) -> list:
-        """
-        Fallback: Extract plain text from image using standard PaddleOCR.
-        
-        Args:
-            image_path: Path to the image file.
-            
-        Returns:
-            List of tuples: [(text, confidence), ...]
-        """
-        if not os.path.exists(image_path):
-            raise FileNotFoundError(f"Image not found: {image_path}")
-
-        self._init_ocr_engine()
-
-        if self._ocr_engine is None:
-            raise RuntimeError("OCR engine is not available.")
-
-        try:
-            result = self._ocr_engine.ocr(image_path, cls=True)
+            results = self._reader.readtext(image_path)
 
             text_blocks = []
-            if result and result[0]:
-                for line in result[0]:
-                    bbox = line[0]
-                    text = line[1][0]
-                    confidence = line[1][1]
-                    text_blocks.append({
-                        'text': text,
-                        'confidence': confidence,
-                        'bbox': bbox,
-                    })
+            for (bbox, text, confidence) in results:
+                text_blocks.append({
+                    'text': text,
+                    'confidence': confidence,
+                    'bbox': bbox,
+                })
 
-            logger.info(f"Extracted {len(text_blocks)} text blocks from {image_path}")
+            logger.info(f"Extracted {len(text_blocks)} text blocks from {os.path.basename(image_path)}")
             return text_blocks
 
         except Exception as e:
@@ -146,9 +89,9 @@ class OCREngine:
 
     @property
     def is_available(self) -> bool:
-        """Check if PaddleOCR is installed and available."""
+        """Check if EasyOCR is installed and available."""
         try:
-            import paddleocr
+            import easyocr
             return True
         except ImportError:
             return False
@@ -156,15 +99,16 @@ class OCREngine:
     def get_engine_info(self) -> dict:
         """Get information about the OCR engine."""
         info = {
-            'engine': 'PaddleOCR PPStructure',
+            'engine': 'EasyOCR',
             'available': self.is_available,
             'initialized': self._initialized,
             'language': 'en',
+            'gpu': self._has_gpu(),
         }
 
         try:
-            import paddleocr
-            info['version'] = getattr(paddleocr, '__version__', 'unknown')
+            import easyocr
+            info['version'] = getattr(easyocr, '__version__', 'unknown')
         except ImportError:
             info['version'] = 'not installed'
 

@@ -1,0 +1,583 @@
+/* ═══════════════════════════════════════════════════════════════════════
+   Screen2Excel — Master Qt Stylesheet (Dark Theme with CSS Variables)
+   Color variables (VAR_*) are replaced at runtime for theme switching.
+   ═══════════════════════════════════════════════════════════════════════ */
+
+/* ── Global ─────────────────────────────────────────────────────────── */
+QWidget {
+    background-color: VAR_BG_PRIMARY;
+    color: VAR_TEXT_PRIMARY;
+    font-family: "Inter", "Segoe UI", Arial, sans-serif;
+    font-size: 13px;
+}
+
+QMainWindow {
+    background-color: VAR_BG_PRIMARY;
+}
+
+/* ── Sidebar ────────────────────────────────────────────────────────── */
+#sidebar {
+    background-color: VAR_SIDEBAR_BG;
+    border-right: 1px solid VAR_BORDER;
+}
+
+#sidebarTitle {
+    color: VAR_ACCENT_BLUE;
+    background: transparent;
+    padding: 8px;
+    font-size: 15px;
+}
+
+#sidebarVersion {
+    color: VAR_TEXT_MUTED;
+    background: transparent;
+    font-size: 11px;
+}
+
+#sidebarButton {
+    background-color: transparent;
+    color: VAR_TEXT_SECONDARY;
+    border: none;
+    border-radius: 8px;
+    padding: 10px 12px;
+    text-align: left;
+    font-size: 14px;
+}
+
+#sidebarButton:hover {
+    background-color: VAR_SIDEBAR_HOVER;
+    color: VAR_TEXT_PRIMARY;
+}
+
+#sidebarButton:checked,
+#sidebarButton[active="true"] {
+    background-color: VAR_SIDEBAR_ACTIVE;
+    color: VAR_ACCENT_BLUE;
+    border-left: 3px solid VAR_ACCENT_BLUE;
+}
+
+#sidebarToggle {
+    background-color: transparent;
+    color: VAR_TEXT_MUTED;
+    border: 1px solid VAR_BORDER;
+    border-radius: 6px;
+    font-size: 12px;
+}
+
+#sidebarToggle:hover {
+    background-color: VAR_BG_HOVER;
+    color: VAR_TEXT_PRIMARY;
+}
+
+/* ── Content Area ───────────────────────────────────────────────────── */
+#contentArea {
+    background-color: VAR_BG_PRIMARY;
+}
+
+/* ── Page Headers ───────────────────────────────────────────────────── */
+#pageHeader {
+    color: VAR_TEXT_PRIMARY;
+    background: transparent;
+    font-size: 22px;
+    padding-bottom: 4px;
+}
+
+#pageDescription {
+    color: VAR_TEXT_SECONDARY;
+    background: transparent;
+    font-size: 13px;
+    padding-bottom: 8px;
+}
+
+/* ── Drop Zone ──────────────────────────────────────────────────────── */
+#dropZone {
+    background-color: VAR_BG_SECONDARY;
+    border: 2px dashed VAR_BORDER;
+    border-radius: 16px;
+    padding: 32px;
+    min-height: 180px;
+}
+
+#dropZone:hover {
+    border-color: VAR_ACCENT_BLUE;
+    background-color: VAR_BG_TERTIARY;
+}
+
+#dropZone[dragOver="true"] {
+    border-color: VAR_ACCENT_PURPLE;
+    background-color: rgba(188, 140, 255, 0.08);
+    border-width: 3px;
+}
+
+#dropZoneTitle {
+    color: VAR_TEXT_PRIMARY;
+    background: transparent;
+}
+
+#dropZoneSubtitle {
+    color: VAR_TEXT_SECONDARY;
+    background: transparent;
+    font-size: 12px;
+}
+
+#dropZoneFormats {
+    color: VAR_TEXT_MUTED;
+    background: transparent;
+    font-size: 11px;
+    margin-top: 8px;
+}
+
+/* ── Buttons ────────────────────────────────────────────────────────── */
+#primaryButton {
+    background-color: VAR_BG_TERTIARY;
+    color: VAR_TEXT_PRIMARY;
+    border: 1px solid VAR_BORDER;
+    border-radius: 8px;
+    padding: 8px 20px;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+#primaryButton:hover {
+    background-color: VAR_BG_HOVER;
+    border-color: VAR_ACCENT_BLUE;
+}
+
+#secondaryButton {
+    background-color: transparent;
+    color: VAR_TEXT_SECONDARY;
+    border: 1px solid VAR_BORDER;
+    border-radius: 8px;
+    padding: 8px 16px;
+    font-size: 12px;
+}
+
+#secondaryButton:hover {
+    background-color: VAR_BG_HOVER;
+    color: VAR_TEXT_PRIMARY;
+    border-color: VAR_ACCENT_BLUE;
+}
+
+#accentButton {
+    background: qlineargradient(x1:0, y1:0, x2:1, y2:0,
+        stop:0 VAR_ACCENT_BLUE, stop:1 VAR_ACCENT_PURPLE);
+    color: white;
+    border: none;
+    border-radius: 10px;
+    padding: 12px 32px;
+    font-size: 15px;
+    font-weight: bold;
+}
+
+#accentButton:hover {
+    background: qlineargradient(x1:0, y1:0, x2:1, y2:0,
+        stop:0 VAR_ACCENT_PURPLE, stop:1 VAR_ACCENT_BLUE);
+}
+
+#accentButton:disabled {
+    background: VAR_BG_TERTIARY;
+    color: VAR_TEXT_MUTED;
+}
+
+#linkButton {
+    background: transparent;
+    color: VAR_ACCENT_BLUE;
+    border: none;
+    font-size: 12px;
+    text-decoration: underline;
+}
+
+#linkButton:hover {
+    color: VAR_ACCENT_PURPLE;
+}
+
+/* ── Image Cards ────────────────────────────────────────────────────── */
+#imageCard {
+    background-color: VAR_BG_CARD;
+    border: 1px solid VAR_BORDER;
+    border-radius: 12px;
+}
+
+#imageCard:hover {
+    border-color: VAR_ACCENT_BLUE;
+    background-color: VAR_BG_HOVER;
+}
+
+#cardIndex {
+    background-color: VAR_ACCENT_BLUE;
+    color: white;
+    border-radius: 4px;
+    font-size: 11px;
+    font-weight: bold;
+}
+
+#cardDelete {
+    background-color: transparent;
+    color: VAR_TEXT_MUTED;
+    border: none;
+    border-radius: 4px;
+    font-size: 12px;
+}
+
+#cardDelete:hover {
+    background-color: VAR_ACCENT_RED;
+    color: white;
+}
+
+#cardThumbnail {
+    background: transparent;
+    border: none;
+}
+
+#cardFilename {
+    color: VAR_TEXT_SECONDARY;
+    background: transparent;
+    font-size: 11px;
+}
+
+#imageCount {
+    color: VAR_TEXT_MUTED;
+    background: transparent;
+    font-size: 13px;
+}
+
+/* ── Data Table ─────────────────────────────────────────────────────── */
+#dataTable {
+    background-color: VAR_BG_SECONDARY;
+    alternate-background-color: VAR_BG_TERTIARY;
+    border: 1px solid VAR_BORDER;
+    border-radius: 8px;
+    gridline-color: VAR_BORDER;
+    selection-background-color: rgba(88, 166, 255, 0.2);
+    selection-color: VAR_TEXT_PRIMARY;
+}
+
+#dataTable QHeaderView::section {
+    background-color: VAR_BG_TERTIARY;
+    color: VAR_TEXT_PRIMARY;
+    border: none;
+    border-bottom: 2px solid VAR_ACCENT_BLUE;
+    border-right: 1px solid VAR_BORDER;
+    padding: 8px 12px;
+    font-weight: bold;
+    font-size: 12px;
+}
+
+#dataTable QTableCornerButton::section {
+    background-color: VAR_BG_TERTIARY;
+    border: none;
+}
+
+/* ── Search Input ───────────────────────────────────────────────────── */
+#searchInput {
+    background-color: VAR_BG_INPUT;
+    color: VAR_TEXT_PRIMARY;
+    border: 1px solid VAR_BORDER;
+    border-radius: 8px;
+    padding: 6px 12px;
+    font-size: 13px;
+}
+
+#searchInput:focus {
+    border-color: VAR_ACCENT_BLUE;
+}
+
+/* ── Stats & Hints ──────────────────────────────────────────────────── */
+#statsLabel {
+    color: VAR_TEXT_SECONDARY;
+    background: transparent;
+    font-size: 12px;
+    padding: 4px 8px;
+}
+
+#hintLabel {
+    color: VAR_TEXT_MUTED;
+    background: transparent;
+    font-size: 11px;
+}
+
+/* ── Export Page ─────────────────────────────────────────────────────── */
+#summaryPanel {
+    background-color: VAR_BG_SECONDARY;
+    border: 1px solid VAR_BORDER;
+    border-radius: 10px;
+    padding: 12px 20px;
+}
+
+#summaryItem {
+    color: VAR_TEXT_PRIMARY;
+    background: transparent;
+    font-size: 14px;
+    padding: 4px 12px;
+}
+
+#sectionHeader {
+    color: VAR_TEXT_PRIMARY;
+    background: transparent;
+}
+
+#columnSelector {
+    background-color: VAR_BG_SECONDARY;
+    border: 1px solid VAR_BORDER;
+    border-radius: 8px;
+}
+
+#columnSelector:hover {
+    border-color: VAR_ACCENT_BLUE;
+}
+
+#columnName {
+    background-color: VAR_BG_INPUT;
+    color: VAR_TEXT_PRIMARY;
+    border: 1px solid VAR_BORDER;
+    border-radius: 6px;
+    padding: 4px 8px;
+}
+
+#columnName:focus {
+    border-color: VAR_ACCENT_BLUE;
+}
+
+#formatCombo {
+    background-color: VAR_BG_INPUT;
+    color: VAR_TEXT_PRIMARY;
+    border: 1px solid VAR_BORDER;
+    border-radius: 8px;
+    padding: 6px 12px;
+}
+
+#optionLabel {
+    color: VAR_TEXT_SECONDARY;
+    background: transparent;
+    font-size: 13px;
+}
+
+/* ── Settings ───────────────────────────────────────────────────────── */
+#settingsGroup {
+    background-color: VAR_BG_SECONDARY;
+    border: 1px solid VAR_BORDER;
+    border-radius: 10px;
+    padding: 16px;
+    font-size: 13px;
+    color: VAR_TEXT_PRIMARY;
+}
+
+#settingsGroup::title {
+    color: VAR_ACCENT_BLUE;
+    font-weight: bold;
+    padding: 0 8px;
+}
+
+#settingsValue {
+    color: VAR_TEXT_SECONDARY;
+    background: transparent;
+    padding: 4px 0;
+}
+
+/* ── Progress Overlay ───────────────────────────────────────────────── */
+#overlayStatus {
+    color: white;
+    background: transparent;
+}
+
+#overlayDetail {
+    color: #8b949e;
+    background: transparent;
+    font-size: 12px;
+}
+
+#overlayProgress {
+    background-color: #21262d;
+    border: none;
+    border-radius: 4px;
+}
+
+#overlayProgress::chunk {
+    background: qlineargradient(x1:0, y1:0, x2:1, y2:0,
+        stop:0 #58a6ff, stop:1 #bc8cff);
+    border-radius: 4px;
+}
+
+/* ── Toast ──────────────────────────────────────────────────────────── */
+#toastMessage {
+    color: VAR_TEXT_PRIMARY;
+    background: transparent;
+}
+
+#toastClose {
+    background: transparent;
+    color: VAR_TEXT_MUTED;
+    border: none;
+    border-radius: 4px;
+}
+
+#toastClose:hover {
+    color: VAR_TEXT_PRIMARY;
+    background: VAR_BG_HOVER;
+}
+
+/* ── Scrollbars ─────────────────────────────────────────────────────── */
+QScrollBar:vertical {
+    background-color: VAR_BG_PRIMARY;
+    width: 10px;
+    border: none;
+    border-radius: 5px;
+}
+
+QScrollBar::handle:vertical {
+    background-color: VAR_BG_TERTIARY;
+    border-radius: 5px;
+    min-height: 30px;
+}
+
+QScrollBar::handle:vertical:hover {
+    background-color: VAR_TEXT_MUTED;
+}
+
+QScrollBar::add-line:vertical,
+QScrollBar::sub-line:vertical {
+    height: 0;
+}
+
+QScrollBar:horizontal {
+    background-color: VAR_BG_PRIMARY;
+    height: 10px;
+    border: none;
+    border-radius: 5px;
+}
+
+QScrollBar::handle:horizontal {
+    background-color: VAR_BG_TERTIARY;
+    border-radius: 5px;
+    min-width: 30px;
+}
+
+QScrollBar::handle:horizontal:hover {
+    background-color: VAR_TEXT_MUTED;
+}
+
+QScrollBar::add-line:horizontal,
+QScrollBar::sub-line:horizontal {
+    width: 0;
+}
+
+/* ── Checkboxes ─────────────────────────────────────────────────────── */
+QCheckBox {
+    spacing: 8px;
+    color: VAR_TEXT_PRIMARY;
+    background: transparent;
+}
+
+QCheckBox::indicator {
+    width: 18px;
+    height: 18px;
+    border: 2px solid VAR_BORDER;
+    border-radius: 4px;
+    background-color: VAR_BG_INPUT;
+}
+
+QCheckBox::indicator:checked {
+    background-color: VAR_ACCENT_BLUE;
+    border-color: VAR_ACCENT_BLUE;
+}
+
+QCheckBox::indicator:hover {
+    border-color: VAR_ACCENT_BLUE;
+}
+
+/* ── Combo Boxes ────────────────────────────────────────────────────── */
+QComboBox {
+    background-color: VAR_BG_INPUT;
+    color: VAR_TEXT_PRIMARY;
+    border: 1px solid VAR_BORDER;
+    border-radius: 8px;
+    padding: 6px 12px;
+}
+
+QComboBox:hover {
+    border-color: VAR_ACCENT_BLUE;
+}
+
+QComboBox::drop-down {
+    border: none;
+    padding-right: 8px;
+}
+
+QComboBox QAbstractItemView {
+    background-color: VAR_BG_SECONDARY;
+    color: VAR_TEXT_PRIMARY;
+    border: 1px solid VAR_BORDER;
+    border-radius: 8px;
+    selection-background-color: VAR_ACCENT_BLUE;
+}
+
+/* ── Message Box ────────────────────────────────────────────────────── */
+QMessageBox {
+    background-color: VAR_BG_SECONDARY;
+}
+
+QMessageBox QLabel {
+    color: VAR_TEXT_PRIMARY;
+    background: transparent;
+}
+
+QMessageBox QPushButton {
+    background-color: VAR_BG_TERTIARY;
+    color: VAR_TEXT_PRIMARY;
+    border: 1px solid VAR_BORDER;
+    border-radius: 6px;
+    padding: 6px 20px;
+    min-width: 80px;
+}
+
+QMessageBox QPushButton:hover {
+    background-color: VAR_ACCENT_BLUE;
+    color: white;
+    border: none;
+}
+
+/* ── Input Dialog ───────────────────────────────────────────────────── */
+QInputDialog {
+    background-color: VAR_BG_SECONDARY;
+}
+
+QInputDialog QLineEdit {
+    background-color: VAR_BG_INPUT;
+    color: VAR_TEXT_PRIMARY;
+    border: 1px solid VAR_BORDER;
+    border-radius: 6px;
+    padding: 6px;
+}
+
+/* ── Scroll Area ────────────────────────────────────────────────────── */
+#imageGrid {
+    background-color: VAR_BG_PRIMARY;
+    border: none;
+}
+
+/* ── Group Box ──────────────────────────────────────────────────────── */
+QGroupBox {
+    background-color: VAR_BG_SECONDARY;
+    border: 1px solid VAR_BORDER;
+    border-radius: 10px;
+    margin-top: 12px;
+    padding-top: 20px;
+    font-weight: bold;
+}
+
+QGroupBox::title {
+    subcontrol-origin: margin;
+    subcontrol-position: top left;
+    padding: 4px 12px;
+    color: VAR_ACCENT_BLUE;
+}
+
+/* ── Tooltips ───────────────────────────────────────────────────────── */
+QToolTip {
+    background-color: VAR_BG_TERTIARY;
+    color: VAR_TEXT_PRIMARY;
+    border: 1px solid VAR_BORDER;
+    border-radius: 6px;
+    padding: 6px 10px;
+    font-size: 12px;
+}
