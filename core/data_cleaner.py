@@ -161,4 +161,4 @@ class DataCleaner:
         text = str(value).strip()
         # Replace O with 0, l with 1 in numeric context
         cleaned = text.replace('O', '0').replace('o', '0').replace('l', '1')
-        return cleaned
+        return cleaned if self._is_numeric(cleaned) else text
