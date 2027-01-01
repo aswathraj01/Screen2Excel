@@ -36,11 +36,16 @@ class ExcelExporter:
 
             for ci, cn in enumerate(df.columns, 1):
                 c = ws.cell(row=1, column=ci, value=str(cn))
+                # OCR and user-entered labels are text, not spreadsheet formulas.
+                c.data_type = 's'
                 c.font, c.fill, c.alignment, c.border = hdr_font, hdr_fill, hdr_align, hdr_border
 
             for ri, row in enumerate(df.itertuples(index=False), 2):
                 for ci, val in enumerate(row, 1):
                     c = ws.cell(row=ri, column=ci, value=val)
+                    if isinstance(val, str):
+                        # Preserve literal text, including formula-like or error-like strings.
+                        c.data_type = 's'
                     c.font, c.alignment, c.border = cell_font, cell_align, cell_border
                     if ri % 2 == 0:
                         c.fill = alt_fill
